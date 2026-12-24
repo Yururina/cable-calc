@@ -312,6 +312,18 @@
               🔄 今すぐ同期・保存
             </button>
           </div>
+          <div class="pt-2 border-t border-sky-100 space-y-1.5">
+            <label class="block text-[11px] font-extrabold text-sky-900">📤 自動書き込み用 URL（GAS ウェブアプリ URL）</label>
+            <p class="text-[11px] font-bold text-slate-500">
+              ここにGASのURL（<code class="font-mono-num">.../exec</code>）を貼り付けて保存すると、ツール側で登録・編集・削除した内容がスプレッドシートへ自動保存されます。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="inpSheetGasUrl" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono-num" />
+              <button id="btnSaveGasUrl" type="button" class="btn-press px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shrink-0">
+                💾 書き込みURLを保存
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -594,6 +606,7 @@
 
     const STORAGE_KEY_MASTER = 'az_cable_master_v1';
     const STORAGE_KEY_SHEET_URL = 'az_cable_sheet_csv_url_v1';
+    const STORAGE_KEY_GAS_URL = 'az_cable_sheet_gas_url_v1';
     const STORAGE_KEY_HISTORY = 'az_cable_master_history_v1';
     const DEFAULT_SHEET_CSV_URL = '';
     const COLORS = ['#06b6d4', '#38bdf8', '#34d399', '#fbbf24', '#f87171', '#c084fc', '#a3e635', '#f472b6'];
@@ -666,37 +679,37 @@
     function escapeHtml(s) {
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-
-    function circleArea(d) {
-      const r = d / 2;
-      return Math.PI * r * r;
-    }
-
-    // =========================================================================
-    // 3. マスタ読み書き＆履歴管理
-    // =========================================================================
-    function loadMasterList() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_MASTER);
-        if (raw) {
-          const arr = JSON.parse(raw);
-          if (Array.isArray(arr) && arr.length > 0) return arr;
-        }
-      } catch {}
-      return DEFAULT_MASTER_DATA.map((x, idx) => ({
-        id: 'def_' + idx,
-        cat: x.cat,
-        name: x.name,
-        od: x.od,
-        weightPerKm: x.weightPerKm,
-        color: COLORS[idx % COLORS.length],
-      }));
-    }
-
-    function saveMasterList(list) {
+    function saveMasterList(list, skipPush = false) {
       try {
         localStorage.setItem(STORAGE_KEY_MASTER, JSON.stringify(list));
       } catch {}
+      if (!skipPush) {
+        pushMasterToGoogleSheet(list);
+      }
+    }
+
+    function getSavedGasUrl() {
+      try {
+        return (localStorage.getItem(STORAGE_KEY_GAS_URL) || '').trim();
+      } catch {
+        return '';
+      }
+    }
+
+    async function pushMasterToGoogleSheet(list) {
+      const gasUrl = getSavedGasUrl();
+      if (!gasUrl) return;
+      try {
+        await fetch(gasUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ items: list }),
+        });
+        showToast(`スプレッドシートへ自動保存しました（${list.length}件）`);
+      } catch (err) {
+        showToast(`自動保存エラー: ${err.message}`);
+      }
     }
 
     function loadMasterHistory() {
@@ -851,7 +864,7 @@
         const imported = parseCsvText(text);
         if (imported.length === 0) throw new Error('有効なデータがありません');
         try { localStorage.setItem(STORAGE_KEY_SHEET_URL, targetUrl); } catch {}
-        saveMasterList(imported);
+        saveMasterList(imported, true);
         syncMasterUI();
         recalculateAll();
         if (!silent) showToast(`スプレッドシートから ${imported.length}件 同期しました！`);
@@ -1490,6 +1503,24 @@
         document.getElementById('inpSheetCsvUrl').value = savedUrl;
         syncFromGoogleSheet(savedUrl, true);
       }
+
+      const savedGasUrl = getSavedGasUrl();
+      if (savedGasUrl) {
+        document.getElementById('inpSheetGasUrl').value = savedGasUrl;
+      }
+
+      // Googleスプレッドシート自動書き込みURL保存
+      document.getElementById('btnSaveGasUrl').addEventListener('click', () => {
+        const url = (document.getElementById('inpSheetGasUrl').value || '').trim();
+        if (url && !url.startsWith('https://script.google.com/')) {
+          showToast('有効なGASウェブアプリURL（.../exec）を入力してください');
+          return;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY_GAS_URL, url);
+        } catch {}
+        showToast(url ? '自動書き込みURLを保存しました！' : '自動書き込みを解除しました');
+      });
 
       // タブ切替
       document.getElementById('tabBtnCalc').addEventListener('click', () => {
