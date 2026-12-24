@@ -1789,7 +1789,10 @@
               weightPerM: acc.weightPerM + cb.weightPerM,
               maxD: Math.max(acc.maxD, cb.d),
             }), { area: 0, widthSum: 0, qtySum: 0, weightPerM: 0, maxD: 0 });
-            const fitCand = buildCandidates(remTotals).find((c) => c.ok);
+            // 選択サイズ（baseCand）を上限（最高サイズ）として、それ以下の候補から最小サイズを選ぶ
+            const maxIdx = cands.findIndex((c) => c.key === baseCand.key);
+            const allowedCands = buildCandidates(remTotals).slice(0, maxIdx >= 0 ? maxIdx + 1 : cands.length);
+            const fitCand = allowedCands.find((c) => c.ok);
             if (fitCand && comboCands.length >= 1) {
               comboCands.push(fitCand);
               groups.push(remaining.splice(0, remaining.length));
