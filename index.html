@@ -60,15 +60,15 @@
   <header class="no-print bg-slate-900 text-white sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="bg-emerald-400 text-slate-950 font-black text-[11px] px-2 py-0.5 rounded-md shrink-0">施工管理版</span>
+        <span class="bg-emerald-400 text-slate-950 font-black text-[11px] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap">施工管理版</span>
         <h1 class="text-sm sm:text-base font-black tracking-tight truncate">ケーブル収容計算＆最適サイズ自動選定</h1>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="tabBtnCalc" type="button" class="btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-sky-600 text-white shadow-xs">
+        <button id="tabBtnCalc" type="button" class="btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-sky-600 text-white shadow-xs whitespace-nowrap">
           📐 収容計算
         </button>
-        <button id="tabBtnMaster" type="button" class="btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700">
+        <button id="tabBtnMaster" type="button" class="btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 whitespace-nowrap">
           ⚙️ ケーブルマスタ管理
         </button>
       </div>
@@ -90,35 +90,32 @@
 
         <!-- STEP 1: ルート種別と条件を選ぶ -->
         <section class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
-          <div class="bg-slate-800 text-white px-4 py-2.5 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="bg-emerald-400 text-slate-950 font-black text-xs px-2 py-0.5 rounded-md">STEP 1</span>
-              <h2 class="text-sm font-black">ルート種別と条件を選ぶ</h2>
-            </div>
-            <span id="step1Badge" class="text-[11px] font-bold text-emerald-300">ケーブルラック (SR/QR)</span>
+          <div class="bg-slate-800 text-white px-4 py-2.5 flex items-center gap-2">
+            <span class="bg-emerald-400 text-slate-950 font-black text-xs px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">STEP 1</span>
+            <h2 class="text-sm font-black whitespace-nowrap">ルート種別と条件を選ぶ</h2>
           </div>
 
           <div class="p-3.5 space-y-3">
-            <div class="grid grid-cols-3 sm:grid-cols-3 gap-2" id="routeSelectorGrid">
-              <button type="button" data-route="rack" class="route-btn btn-press p-2.5 rounded-xl border-2 text-xs font-black transition bg-sky-600 border-sky-700 text-white">
+            <div class="grid grid-cols-3 gap-2" id="routeSelectorGrid">
+              <button type="button" data-route="rack" class="route-btn btn-press px-1.5 py-2.5 rounded-xl border-2 text-[11px] sm:text-xs font-black leading-tight transition bg-sky-600 border-sky-700 text-white">
                 ケーブルラック<span class="block text-[10px] font-bold opacity-90">(SR / QR)</span>
               </button>
-              <button type="button" data-route="baby" class="route-btn btn-press p-2.5 rounded-xl border-2 text-xs font-black transition bg-slate-50 border-slate-200 text-slate-800">
+              <button type="button" data-route="baby" class="route-btn btn-press px-1.5 py-2.5 rounded-xl border-2 text-[11px] sm:text-xs font-black leading-tight transition bg-slate-50 border-slate-200 text-slate-800">
                 ベビーラック<span class="block text-[10px] font-bold opacity-75">幅100〜600</span>
               </button>
-              <button type="button" data-route="ht" class="route-btn btn-press p-2.5 rounded-xl border-2 text-xs font-black transition bg-slate-50 border-slate-200 text-slate-800">
+              <button type="button" data-route="ht" class="route-btn btn-press px-1.5 py-2.5 rounded-xl border-2 text-[11px] sm:text-xs font-black leading-tight transition bg-slate-50 border-slate-200 text-slate-800">
                 HT-45 / HT-80<span class="block text-[10px] font-bold opacity-75">FVラック</span>
               </button>
-              <button type="button" data-route="wc" class="route-btn btn-press p-2.5 rounded-xl border-2 text-xs font-black transition bg-slate-50 border-slate-200 text-slate-800">
-                3WC/6WC/8WC<span class="block text-[10px] font-bold opacity-75">ワイヤークリップ</span>
+              <button type="button" data-route="wc" class="route-btn btn-press px-1.5 py-2.5 rounded-xl border-2 text-[11px] sm:text-xs font-black leading-tight transition bg-slate-50 border-slate-200 text-slate-800">
+                3WC / 6WC / 8WC<span class="block text-[10px] font-bold opacity-75">ワイヤークリップ</span>
               </button>
-              <button type="button" data-route="conduit_e" class="route-btn btn-press p-2.5 rounded-xl border-2 text-xs font-black transition bg-slate-50 border-slate-200 text-slate-800">
+              <button type="button" data-route="conduit_e" class="route-btn btn-press px-1.5 py-2.5 rounded-xl border-2 text-[11px] sm:text-xs font-black leading-tight transition bg-slate-50 border-slate-200 text-slate-800">
                 ねじなし電線管<span class="block text-[10px] font-bold opacity-75">(E19〜E75)</span>
               </button>
-              <button type="button" data-route="conduit_g" class="route-btn btn-press p-2.5 rounded-xl border-2 text-xs font-black transition bg-slate-50 border-slate-200 text-slate-800">
+              <button type="button" data-route="conduit_g" class="route-btn btn-press px-1.5 py-2.5 rounded-xl border-2 text-[11px] sm:text-xs font-black leading-tight transition bg-slate-50 border-slate-200 text-slate-800">
                 厚鋼電線管<span class="block text-[10px] font-bold opacity-75">(G16〜G82)</span>
               </button>
-              <button type="button" data-route="pf" class="route-btn btn-press p-2.5 rounded-xl border-2 text-xs font-black transition bg-slate-50 border-slate-200 text-slate-800 col-span-3 sm:col-span-3">
+              <button type="button" data-route="pf" class="route-btn btn-press px-2 py-2.5 rounded-xl border-2 text-[11px] sm:text-xs font-black leading-tight transition bg-slate-50 border-slate-200 text-slate-800 col-span-3">
                 PF管（合成樹脂可とう電線管 PF14〜PF54）
               </button>
             </div>
@@ -130,14 +127,9 @@
 
         <!-- STEP 2: 収容ケーブルを追加する -->
         <section class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
-          <div class="bg-slate-800 text-white px-4 py-2.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="bg-sky-400 text-slate-950 font-black text-xs px-2 py-0.5 rounded-md">STEP 2</span>
-              <h2 class="text-sm font-black">収容ケーブルを追加する</h2>
-            </div>
-            <button id="btnClearCables" type="button" class="btn-press px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-rose-600 text-[11px] font-bold text-slate-200 hover:text-white">
-              🗑️ 収容リストを全消去
-            </button>
+          <div class="bg-slate-800 text-white px-4 py-2.5 flex items-center gap-2">
+            <span class="bg-sky-400 text-slate-950 font-black text-xs px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">STEP 2</span>
+            <h2 class="text-sm font-black whitespace-nowrap">収容ケーブルを追加する</h2>
           </div>
 
           <div class="p-3.5 space-y-3">
@@ -186,6 +178,13 @@
               <div id="emptyCableMsg" class="text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-300 text-xs font-bold text-slate-500">
                 まだケーブルが追加されていません。<br>上のフォームから線種を選んで追加してください。
               </div>
+
+              <!-- 誤操作防止のためリスト最下部に配置 -->
+              <div class="pt-2 flex justify-end">
+                <button id="btnClearCables" type="button" class="btn-press px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-600 border border-slate-300 hover:border-rose-600 text-xs font-bold text-slate-600 hover:text-white transition">
+                  🗑️ 収容リストを全消去
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -197,18 +196,13 @@
         <!-- STEP 3: 選定結果＆ゲージ＆SVG断面シミュレーション -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="bg-amber-400 text-slate-950 font-black text-xs px-2 py-0.5 rounded-md">RESULT</span>
-              <h2 class="text-sm font-black">選定結果＆断面シミュレーション</h2>
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="bg-amber-400 text-slate-950 font-black text-xs px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">RESULT</span>
+              <h2 class="text-sm font-black whitespace-nowrap truncate">選定結果＆断面図</h2>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button id="btnResetSelectedSize" type="button" class="hidden btn-press px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-[11px]">
-                ↺ 自動選定に戻す
-              </button>
-              <button id="btnOpenPdfModal" type="button" class="btn-press px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">
-                📄 PDF出力
-              </button>
-            </div>
+            <button id="btnResetSelectedSize" type="button" class="hidden btn-press px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-[11px] whitespace-nowrap shrink-0">
+              ↺ 自動選定に戻す
+            </button>
           </div>
 
           <div class="p-4 space-y-4">
@@ -227,6 +221,15 @@
               <div id="resultDetailLine" class="text-xs font-mono-num font-bold text-slate-600">
                 ケーブルを追加すると最適サイズを自動選定します。
               </div>
+            </div>
+
+            <!-- 複数本分割提案ボックス（配管・ベビーラック超過時に表示） -->
+            <div id="splitProposalBox" class="hidden rounded-2xl border-2 border-amber-400 bg-amber-50 p-3.5 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-black text-[11px] whitespace-nowrap">分割提案</span>
+                <span id="splitProposalTitle" class="text-sm font-black text-amber-950">-</span>
+              </div>
+              <div id="splitProposalDetail" class="text-xs font-mono-num font-bold text-amber-900 leading-relaxed">-</div>
             </div>
 
             <!-- 占積率＆荷重ゲージバー -->
@@ -262,10 +265,15 @@
                 <span class="text-xs font-bold text-slate-500">ケーブルを追加すると断面図を表示します</span>
               </div>
             </div>
+
+            <!-- 結果エリア下部に大きく配置したPDF出力ボタン -->
+            <button id="btnOpenPdfModal" type="button" class="btn-press w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-sm flex items-center justify-center gap-2">
+              📄 計算結果を A4帳票 PDF出力する
+            </button>
           </div>
         </section>
 
-        <!-- 候補サイズ比較一覧（クリックで上のゲージ・断面図に即切替・PDFとは完全分離） -->
+        <!-- 候補サイズ比較一覧 -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="bg-slate-800 text-white px-4 py-2.5 flex items-center justify-between">
             <h3 class="text-sm font-black">📏 候補サイズ比較一覧</h3>
@@ -296,17 +304,15 @@
     <!-- ===================================================================== -->
     <div id="viewMaster" class="hidden space-y-4">
 
-      <!-- Googleスプレッドシート自動同期（双方向） -->
+      <!-- Googleスプレッドシート自動同期 -->
       <section class="bg-white rounded-2xl shadow-xs border border-sky-200 overflow-hidden">
         <div class="bg-sky-900 text-white px-4 py-2.5 flex items-center justify-between">
-          <h2 class="text-sm font-black">☁️ Googleスプレッドシート自動同期（双方向）</h2>
-          <span class="text-[11px] font-bold text-sky-200">Web版・携帯版 同時反映</span>
+          <h2 class="text-sm font-black">☁️ Googleスプレッドシート自動同期</h2>
+          <span class="text-[11px] font-bold text-sky-200">読み込み＆自動書き込み対応</span>
         </div>
         <div class="p-4 space-y-3">
           <div class="space-y-1.5">
-            <p class="text-xs font-bold text-slate-700 leading-relaxed">
-              <strong>📥 読み込み用：</strong>Googleスプレッドシートを「ファイル ＞ 共有 ＞ ウェブに公開 ＞ カンマ区切り値 (.csv)」で公開し、発行されたURLを下に貼り付けて同期すると、開くたびに最新ケーブル一覧へ自動更新されます。
-            </p>
+            <label class="block text-xs font-extrabold text-slate-700">📥 読み込み用 URL（公開CSV URL）</label>
             <div class="flex flex-col sm:flex-row gap-2">
               <input type="url" id="inpSheetCsvUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono-num" />
               <button id="btnSyncSheet" type="button" class="btn-press px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-black text-xs shrink-0">
@@ -314,10 +320,9 @@
               </button>
             </div>
           </div>
-          <div class="space-y-1.5 pt-2.5 border-t border-slate-200">
-            <p class="text-xs font-bold text-slate-700 leading-relaxed">
-              <strong>📤 自動書き込み用（GAS ウェブアプリ URL）：</strong>登録すると、この画面で「登録・更新・削除・カテゴリ編集」をしたときにスプレッドシートへ自動で上書き保存されます。
-            </p>
+
+          <div class="space-y-1.5 pt-2 border-t border-slate-200">
+            <label class="block text-xs font-extrabold text-slate-700">📤 自動書き込み用 URL（GAS ウェブアプリ URL）</label>
             <div class="flex flex-col sm:flex-row gap-2">
               <input type="url" id="inpSheetGasUrl" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono-num" />
               <button id="btnSaveGasUrl" type="button" class="btn-press px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shrink-0">
@@ -335,7 +340,7 @@
           <section class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
             <div class="bg-slate-800 text-white px-4 py-2.5 flex items-center justify-between gap-2">
               <h2 id="masterFormTitle" class="text-sm font-black">➕ ケーブル個別登録</h2>
-              <button id="btnOpenHistoryModal" type="button" class="btn-press px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px]">
+              <button id="btnOpenHistoryModal" type="button" class="btn-press px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] whitespace-nowrap">
                 🕒 履歴から呼出
               </button>
             </div>
@@ -388,22 +393,18 @@
               <button id="btnImportBulkCsv" type="button" class="btn-press w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl">
                 一括取込（追加・上書き）
               </button>
-              <div class="pt-1">
-                <button id="btnExportCsv" type="button" class="btn-press w-full py-2 px-3 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-black text-xs rounded-xl">
-                  💾 CSV保存
-                </button>
-              </div>
+              <button id="btnExportCsv" type="button" class="btn-press w-full py-2 px-3 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-black text-xs rounded-xl">
+                💾 CSV保存
+              </button>
             </div>
           </section>
         </div>
 
-        <!-- 登録済みマスタ一覧（カテゴリ編集・カテゴリ一括削除対応） -->
+        <!-- 登録済みマスタ一覧 -->
         <section class="lg:col-span-7 bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
           <div class="bg-slate-800 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-sm font-black">📋 登録済みケーブル一覧（<span id="masterTotalCount">0</span>件）</h2>
-            <div class="flex items-center gap-1.5">
-              <select id="selMasterCatFilter" class="rounded-lg bg-slate-700 text-white text-xs font-bold px-2 py-1 border border-slate-600"></select>
-            </div>
+            <select id="selMasterCatFilter" class="rounded-lg bg-slate-700 text-white text-xs font-bold px-2 py-1 border border-slate-600"></select>
           </div>
           <div class="overflow-x-auto max-h-[640px] overflow-y-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -423,9 +424,7 @@
     </div>
   </main>
 
-  <!-- ======================================================================= -->
-  <!-- モーダル4：過去の登録ケーブル履歴から再利用 -->
-  <!-- ======================================================================= -->
+  <!-- モーダル：過去の登録ケーブル履歴 -->
   <div id="historyModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-3.5">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden">
       <div class="bg-amber-500 text-slate-950 px-4 py-3 flex items-center justify-between">
@@ -434,7 +433,7 @@
       </div>
       <div class="p-4 space-y-3">
         <p class="text-xs font-bold text-slate-600">
-          過去に登録・編集したケーブルデータ（最大30件）です。「フォームに反映」で修正して登録したり、「＋すぐ再登録」でマスタへそのまま戻せます。
+          過去に登録・編集したケーブルデータ（最大30件）です。「フォームに反映」で修正して登録したり、「＋再登録」でマスタへそのまま戻せます。
         </p>
         <div id="historyListBox" class="max-h-80 overflow-y-auto divide-y divide-slate-200 border border-slate-200 rounded-xl"></div>
         <div class="flex items-center justify-between pt-1">
@@ -449,9 +448,7 @@
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- モーダル1：カテゴリ名編集（リネーム・統合） -->
-  <!-- ======================================================================= -->
+  <!-- モーダル：カテゴリ名編集 -->
   <div id="editCatModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-3.5">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full overflow-hidden">
       <div class="bg-indigo-900 text-white px-4 py-3 flex items-center justify-between">
@@ -478,9 +475,7 @@
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- モーダル2：A4帳票PDF出力設定 -->
-  <!-- ======================================================================= -->
+  <!-- モーダル：A4帳票PDF出力設定 -->
   <div id="pdfModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-3.5">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
       <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
@@ -513,9 +508,7 @@
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- 印刷用A4帳票エリア（通常画面では非表示） -->
-  <!-- ======================================================================= -->
+  <!-- 印刷用A4帳票エリア -->
   <div id="printReportArea" class="hidden print:block text-slate-900 space-y-4">
     <div class="border-b-2 border-slate-900 pb-2 flex items-end justify-between">
       <div>
@@ -543,9 +536,7 @@
     <div id="prNote" class="text-xs font-bold pt-2"></div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- モーダル3：汎用確認ダイアログ（alert/confirm不使用） -->
-  <!-- ======================================================================= -->
+  <!-- モーダル：汎用確認ダイアログ -->
   <div id="confirmModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-3.5">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full overflow-hidden">
       <div class="bg-rose-700 text-white px-4 py-3">
@@ -566,9 +557,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. 初期内蔵ケーブルマスタ（全30件）
-    // =========================================================================
     const DEFAULT_MASTER_DATA = [
       { cat: 'AZ-C', name: 'AZ-C 1.25sq-2C', od: 9.1, weightPerKm: 95 },
       { cat: 'AZ-C', name: 'AZ-C 1.25sq-3C', od: 9.6, weightPerKm: 115 },
@@ -609,7 +597,6 @@
     const DEFAULT_SHEET_CSV_URL = '';
     const COLORS = ['#06b6d4', '#38bdf8', '#34d399', '#fbbf24', '#f87171', '#c084fc', '#a3e635', '#f472b6'];
 
-    // 規格データ
     const RACK_WIDTHS = [200, 300, 400, 500, 600, 700, 800, 900, 1000];
     const RACK_SPEC = {
       SR: { h: 70, load1m: 100 },
@@ -617,8 +604,10 @@
     };
     const BABY_WIDTHS = [100, 150, 200, 300, 400, 500, 600];
     const HT_MODELS = [
-      { id: 'HT-45', innerD: 45, allowKgf: 2.0 },
-      { id: 'HT-80', innerD: 80, allowKgf: 2.0 },
+      { id: 'HT-45', label: 'HT-45 (片側)', innerD: 45, sides: 1, allowKgf: 2.0 },
+      { id: 'HTW-45', label: 'HTW-45 (両側)', innerD: 45, sides: 2, allowKgf: 4.0 },
+      { id: 'HT-80', label: 'HT-80 (片側)', innerD: 80, sides: 1, allowKgf: 2.0 },
+      { id: 'HTW-80', label: 'HTW-80 (両側)', innerD: 80, sides: 2, allowKgf: 4.0 },
     ];
     const WC_MODELS = [
       { id: '3WC', innerD: 30, allowKgf: 2.0 },
@@ -638,9 +627,6 @@
       { id: 'PF28', innerD: 28.0 }, { id: 'PF36', innerD: 36.0 }, { id: 'PF42', innerD: 42.0 }, { id: 'PF54', innerD: 54.0 },
     ];
 
-    // =========================================================================
-    // 2. 状態管理
-    // =========================================================================
     const state = {
       routeType: 'rack',
       intervalMode: '2.0',
@@ -666,7 +652,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
     function openConfirmDialog(title, msg, onOk) {
@@ -685,9 +671,6 @@
       return Math.PI * r * r;
     }
 
-    // =========================================================================
-    // 3. マスタ読み書き＆履歴管理＆GAS自動書き込み
-    // =========================================================================
     function loadMasterList() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_MASTER);
@@ -706,15 +689,6 @@
       }));
     }
 
-    function saveMasterList(list, skipPush = false) {
-      try {
-        localStorage.setItem(STORAGE_KEY_MASTER, JSON.stringify(list));
-      } catch {}
-      if (!skipPush) {
-        pushMasterToGoogleSheet(list);
-      }
-    }
-
     function getSavedGasUrl() {
       try {
         return (localStorage.getItem(STORAGE_KEY_GAS_URL) || '').trim();
@@ -723,7 +697,7 @@
       }
     }
 
-    async function pushMasterToGoogleSheet(list) {
+    async function pushMasterToGas(items) {
       const gasUrl = getSavedGasUrl();
       if (!gasUrl) return;
       try {
@@ -731,11 +705,20 @@
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ items: list }),
+          body: JSON.stringify({ items }),
         });
-        showToast('スプレッドシートへ自動書き込みしました！');
-      } catch (err) {
-        showToast(`シート送信エラー: ${err.message}`);
+        showToast('スプレッドシートへ自動保存しました！');
+      } catch {
+        showToast('スプレッドシートへの自動送信に失敗しました');
+      }
+    }
+
+    function saveMasterList(list, skipPush = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY_MASTER, JSON.stringify(list));
+      } catch {}
+      if (!skipPush) {
+        pushMasterToGas(list);
       }
     }
 
@@ -900,9 +883,6 @@
       }
     }
 
-    // =========================================================================
-    // 4. マスタUI同期・カテゴリ開閉アコーディオン・自然順ソート
-    // =========================================================================
     function syncMasterUI() {
       const masters = loadMasterList();
       const cats = Array.from(new Set(masters.map((m) => m.cat || 'その他'))).sort((a, b) =>
@@ -911,14 +891,12 @@
 
       document.getElementById('masterTotalCount').textContent = masters.length;
 
-      // 計算側カテゴリ絞込
       const calcCatSel = document.getElementById('selCalcCatFilter');
       const prevCalcCat = calcCatSel.value || 'ALL';
       calcCatSel.innerHTML = `<option value="ALL">すべて (${masters.length})</option>` +
         cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       calcCatSel.value = cats.includes(prevCalcCat) ? prevCalcCat : 'ALL';
 
-      // マスタ側カテゴリ絞込
       const masterCatSel = document.getElementById('selMasterCatFilter');
       const curFilter = state.uiPrefs.masterCatFilter;
       masterCatSel.innerHTML = `<option value="ALL">すべてのカテゴリ</option>` +
@@ -928,7 +906,6 @@
       }
       masterCatSel.value = state.uiPrefs.masterCatFilter;
 
-      // 個別登録フォーム「既存から選択」プルダウン
       const selCatExisting = document.getElementById('selMasterCatExisting');
       const prevEx = selCatExisting.value;
       selCatExisting.innerHTML = `<option value="">カテゴリを選択</option>` +
@@ -1026,7 +1003,6 @@
 
       tbody.innerHTML = html;
 
-      // カテゴリ開閉
       tbody.querySelectorAll('.m-toggle-cat-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const cat = btn.dataset.toggleCat;
@@ -1035,7 +1011,6 @@
         });
       });
 
-      // カテゴリ名編集
       tbody.querySelectorAll('.m-edit-cat-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const oldCat = btn.dataset.editCat;
@@ -1048,7 +1023,6 @@
         });
       });
 
-      // カテゴリ一括削除
       tbody.querySelectorAll('.m-del-cat-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const cat = btn.dataset.delCat;
@@ -1070,7 +1044,6 @@
         });
       });
 
-      // 個別編集
       tbody.querySelectorAll('.m-edit-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const m = masters.find((x) => x.id === btn.dataset.id);
@@ -1099,7 +1072,6 @@
         });
       });
 
-      // 個別削除
       tbody.querySelectorAll('.m-del-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = masters.find((x) => x.id === btn.dataset.id);
@@ -1114,9 +1086,6 @@
       });
     }
 
-    // =========================================================================
-    // 5. ルート別オプション＆計算エンジン
-    // =========================================================================
     function renderRouteOptions() {
       const labelMap = {
         rack: 'ケーブルラック (SR/QR)',
@@ -1127,15 +1096,16 @@
         conduit_g: '厚鋼電線管 (G)',
         pf: 'PF管',
       };
-      document.getElementById('step1Badge').textContent = labelMap[state.routeType];
+      const step1BadgeEl = document.getElementById('step1Badge');
+      if (step1BadgeEl) step1BadgeEl.textContent = labelMap[state.routeType];
       document.getElementById('resultConditionLabel').textContent = labelMap[state.routeType];
 
       document.querySelectorAll('.route-btn').forEach((btn) => {
-        if (btn.dataset.route === state.routeType) {
-          btn.className = 'route-btn btn-press p-2.5 rounded-xl border-2 text-xs font-black transition bg-sky-600 border-sky-700 text-white' + (btn.dataset.route === 'pf' ? ' col-span-3 sm:col-span-3' : '');
-        } else {
-          btn.className = 'route-btn btn-press p-2.5 rounded-xl border-2 text-xs font-black transition bg-slate-50 border-slate-200 text-slate-800' + (btn.dataset.route === 'pf' ? ' col-span-3 sm:col-span-3' : '');
-        }
+        const isPf = btn.dataset.route === 'pf';
+        const base = btn.dataset.route === state.routeType
+          ? 'route-btn btn-press px-1.5 py-2.5 rounded-xl border-2 text-[11px] sm:text-xs font-black leading-tight transition bg-sky-600 border-sky-700 text-white'
+          : 'route-btn btn-press px-1.5 py-2.5 rounded-xl border-2 text-[11px] sm:text-xs font-black leading-tight transition bg-slate-50 border-slate-200 text-slate-800';
+        btn.className = isPf ? `${base} col-span-3` : base;
       });
 
       const box = document.getElementById('routeOptionsBox');
@@ -1147,7 +1117,7 @@
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-extrabold text-slate-700">支持間隔 (m)</span>
-              <div class="flex flex-wrap gap-1.5">
+              <div class="flex gap-1.5">
                 ${['1.0', '1.5', '2.0'].map((v) => `
                   <button type="button" data-iv="${v}" class="opt-iv-btn btn-press px-3 py-1 rounded-lg border font-mono-num font-black text-xs ${
                     state.intervalMode === v ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-300 text-slate-800'
@@ -1160,12 +1130,11 @@
             </div>
             ${isCustom ? `
               <div class="flex items-center gap-2 pt-1">
-                <span class="text-[11px] font-extrabold text-slate-600 shrink-0">自由入力 (m):</span>
-                <input type="number" step="0.1" min="0.1" max="10" id="inpCustomInterval" value="${escapeHtml(state.intervalRaw)}" placeholder="例: 1.25" class="w-28 rounded-lg border-2 border-sky-500 bg-white px-2.5 py-1 text-xs font-mono-num font-black text-slate-900 focus:outline-none focus:border-sky-600" />
-                <span class="text-[11px] font-bold text-slate-500">m ピッチで計算</span>
+                <span class="text-xs font-extrabold text-slate-600 shrink-0">自由入力 (m):</span>
+                <input type="number" step="0.1" min="0.2" max="10" id="inpCustomInterval" value="${escapeHtml(state.intervalRaw)}" placeholder="例: 1.8" class="w-28 rounded-lg border-2 border-sky-500 bg-white px-2.5 py-1 font-mono-num font-black text-xs text-slate-900" />
               </div>
             ` : ''}
-            <div id="warnOver2m" class="${isOver2m ? '' : 'hidden'} bg-amber-100 text-amber-950 border border-amber-400 text-[11px] font-black px-2.5 py-1 rounded-lg">
+            <div id="warnOver2m" class="${isOver2m ? '' : 'hidden'} bg-amber-100 text-amber-950 border border-amber-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">
               ⚠️ 国交省標準仕様書（鋼製水平 2.0m以下）を超えています
             </div>
           </div>
@@ -1280,10 +1249,23 @@
         });
       } else if (state.routeType === 'ht') {
         HT_MODELS.forEach((m) => {
-          const spacePct = (totals.area / circleArea(m.innerD)) * 100;
+          const maxArea = circleArea(m.innerD) * (m.sides || 1);
+          const spacePct = (totals.area / maxArea) * 100;
           const spanKgf = totals.weightPerM * state.intervalM;
           const ok = spacePct <= state.htWcLimitPct && spanKgf <= m.allowKgf && totals.maxD < m.innerD * 0.94;
-          list.push({ key: m.id, label: m.id, kind: 'circle', d: m.innerD, spacePct, limitPct: state.htWcLimitPct, hasWeight: true, spanKgf, allowKgf: m.allowKgf, ok });
+          list.push({
+            key: m.id,
+            label: m.label || m.id,
+            kind: 'circle',
+            d: m.innerD,
+            sides: m.sides || 1,
+            spacePct,
+            limitPct: state.htWcLimitPct,
+            hasWeight: true,
+            spanKgf,
+            allowKgf: m.allowKgf,
+            ok,
+          });
         });
       } else if (state.routeType === 'wc') {
         WC_MODELS.forEach((m) => {
@@ -1305,9 +1287,6 @@
       return list;
     }
 
-    // =========================================================================
-    // 6. SVG断面シミュレーション（シンプルな簡易図形）
-    // =========================================================================
     function renderSvg(cand) {
       const box = document.getElementById('svgContainer');
       const cap = document.getElementById('svgCaption');
@@ -1361,12 +1340,12 @@
         const R = 70;
         const cx = state.routeType === 'ht' ? vbW / 2 - 20 : vbW / 2;
         const cy = (state.routeType === 'ht' || state.routeType === 'wc') ? vbH / 2 + 12 : vbH / 2;
-        const scale = (R * 2) / cand.d;
 
         if (state.routeType === 'ht') {
           const px = cx + R - 4;
+          const arcR = R * 0.92;
           inner += `<path d="M ${px} ${cy - R} L ${px} ${cy + R}" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>`;
-          inner += `<path d="M ${px} ${cy - R + 10} A ${R * 0.92} ${R * 0.92} 0 1 0 ${px} ${cy + R - 10}" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>`;
+          inner += `<path d="M ${px} ${cy - R + 10} A ${arcR} ${arcR} 0 1 0 ${px} ${cy + R - 10}" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>`;
         } else if (state.routeType === 'wc') {
           const lx = cx - R * 0.65;
           const rx = cx + R * 0.65;
@@ -1378,26 +1357,48 @@
           inner += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/>`;
         }
 
+        // 外枠の内側にケーブルをぴったり収めるための基準半径・中心座標
+        let packCx = cx;
+        let packCy = cy;
+        let packR = R - 4;
+        let rightLimitX = Infinity;
+        if (state.routeType === 'ht') {
+          // D字ループの実際の円弧中心・半径に合わせて内側に収める
+          const px = cx + R - 4;
+          const arcR = R * 0.92;
+          const halfSpanY = R - 10;
+          const dCenter = Math.sqrt(Math.max(0, arcR * arcR - halfSpanY * halfSpanY));
+          packCx = px - dCenter;
+          packCy = cy;
+          packR = arcR - 6;
+          rightLimitX = px - 6;
+        } else if (state.routeType === 'wc') {
+          // 黄色U字ワイヤーの底面カーブの内側に収める
+          packCx = cx;
+          packCy = cy + R * 0.05;
+          packR = R * 0.65 - 8;
+        }
+        const fitScale = (packR * 2) / cand.d;
+
         const placed = [];
-        const packR = state.routeType === 'wc' ? R * 0.56 : (state.routeType === 'ht' ? R * 0.85 : R);
         for (let i = 0; i < Math.min(flat.length, 100); i++) {
-          const r = (flat[i].d / 2) * scale;
+          const r = (flat[i].d / 2) * fitScale;
           let found = false;
-          if (i === 0) {
-            placed.push({ x: cx, y: cy + packR - r - 3, r, color: flat[i].color });
-            found = true;
-          } else {
-            for (let ring = packR - r - 3; ring >= 0 && !found; ring -= Math.max(2, r * 0.6)) {
-              for (let ang = Math.PI * 0.5; ang <= Math.PI * 2.5; ang += 0.25) {
-                const px = cx + Math.cos(ang) * ring;
-                const py = cy + Math.sin(ang) * ring;
-                if (Math.hypot(px - cx, py - cy) + r > packR - 2) continue;
-                const hit = placed.some((p) => Math.hypot(px - p.x, py - p.y) < p.r + r - 0.4);
-                if (!hit) {
-                  placed.push({ x: px, y: py, r, color: flat[i].color });
-                  found = true;
-                  break;
-                }
+          // 底（下側）から上に向かって、左→右へ詰めていく
+          const startY = packCy + packR - r - 1;
+          const endY = packCy - packR + r + 1;
+          const step = Math.max(1.5, r * 0.35);
+          for (let py = startY; py >= endY && !found; py -= step) {
+            const dy = py - packCy;
+            const maxX = Math.sqrt(Math.max(0, (packR - r - 1) ** 2 - dy ** 2));
+            for (let dx = -maxX; dx <= maxX; dx += step) {
+              const pxPos = packCx + dx;
+              if (pxPos + r > rightLimitX) continue;
+              const hit = placed.some((p) => Math.hypot(pxPos - p.x, py - p.y) < p.r + r - 0.3);
+              if (!hit) {
+                placed.push({ x: pxPos, y: py, r, color: flat[i].color });
+                found = true;
+                break;
               }
             }
           }
@@ -1467,6 +1468,7 @@
       const manualBadge = document.getElementById('manualPickBadge');
       const resetBtn = document.getElementById('btnResetSelectedSize');
       const tbody = document.getElementById('compareTableBody');
+      const splitBox = document.getElementById('splitProposalBox');
 
       if (totals.qtySum === 0) {
         state.selectedCandidateKey = null;
@@ -1479,6 +1481,7 @@
         detail.textContent = 'ケーブルを追加すると最適サイズを自動選定します。';
         manualBadge.classList.add('hidden');
         resetBtn.classList.add('hidden');
+        if (splitBox) splitBox.classList.add('hidden');
         document.getElementById('gaugeSpaceText').textContent = '0.0%';
         document.getElementById('gaugeSpaceBar').style.width = '0%';
         document.getElementById('gaugeWeightText').textContent = '-';
@@ -1501,6 +1504,43 @@
         }
       }
       state.lastDisplayCandidate = active;
+
+      // 配管・ベビーラックで単一ルートOKが無い場合、複数本（2本〜）分割を提案
+      const canSplit = ['baby', 'conduit_e', 'conduit_g', 'pf'].includes(state.routeType);
+      const hasAnyOk = cands.some((c) => c.ok);
+      if (splitBox) {
+        if (canSplit && !hasAnyOk) {
+          let foundSplit = null;
+          for (let n = 2; n <= 10; n++) {
+            const perTotals = {
+              area: totals.area / n,
+              widthSum: totals.widthSum / n,
+              qtySum: Math.ceil(totals.qtySum / n),
+              weightPerM: totals.weightPerM / n,
+              maxD: totals.maxD,
+            };
+            const perCands = buildCandidates(perTotals);
+            const bestPer = perCands.find((c) => c.ok);
+            if (bestPer) {
+              foundSplit = { n, bestPer };
+              break;
+            }
+          }
+          if (foundSplit) {
+            const unit = state.routeType === 'baby' ? 'ルート' : '本';
+            document.getElementById('splitProposalTitle').textContent =
+              `${foundSplit.bestPer.label} × ${foundSplit.n}${unit} に分割すればOK`;
+            document.getElementById('splitProposalDetail').textContent = foundSplit.bestPer.hasWeight
+              ? `1${unit}あたり均等割り目安：占積率 ${foundSplit.bestPer.spacePct.toFixed(1)}% (上限${foundSplit.bestPer.limitPct}%) ／ 荷重 ${foundSplit.bestPer.spanKgf.toFixed(2)}/${foundSplit.bestPer.allowKgf} kgf`
+              : `1${unit}あたり均等割り目安：占積率 ${foundSplit.bestPer.spacePct.toFixed(1)}% (内線規程上限 ${foundSplit.bestPer.limitPct}%)`;
+            splitBox.classList.remove('hidden');
+          } else {
+            splitBox.classList.add('hidden');
+          }
+        } else {
+          splitBox.classList.add('hidden');
+        }
+      }
 
       manualBadge.classList.toggle('hidden', !isManual);
       resetBtn.classList.toggle('hidden', !isManual);
@@ -1561,9 +1601,6 @@
       });
     }
 
-    // =========================================================================
-    // 7. 初期化＆イベント登録
-    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       syncMasterUI();
       renderRouteOptions();
@@ -1580,30 +1617,25 @@
         document.getElementById('inpSheetGasUrl').value = savedGasUrl;
       }
 
-      const btnSaveGas = document.getElementById('btnSaveGasUrl');
-      if (btnSaveGas) {
-        btnSaveGas.addEventListener('click', () => {
-          const url = document.getElementById('inpSheetGasUrl').value.trim();
-          try { localStorage.setItem(STORAGE_KEY_GAS_URL, url); } catch {}
-          showToast(url ? '自動書き込みURLを保存しました！' : '自動書き込みURLをクリアしました');
-        });
-      }
+      document.getElementById('btnSaveGasUrl').addEventListener('click', () => {
+        const url = document.getElementById('inpSheetGasUrl').value.trim();
+        try { localStorage.setItem(STORAGE_KEY_GAS_URL, url); } catch {}
+        showToast(url ? '自動書き込みURL（GAS）を保存しました！' : '自動書き込みURLをクリアしました');
+      });
 
-      // タブ切替
       document.getElementById('tabBtnCalc').addEventListener('click', () => {
         document.getElementById('viewCalc').classList.remove('hidden');
         document.getElementById('viewMaster').classList.add('hidden');
-        document.getElementById('tabBtnCalc').className = 'btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-sky-600 text-white shadow-xs';
-        document.getElementById('tabBtnMaster').className = 'btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700';
+        document.getElementById('tabBtnCalc').className = 'btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-sky-600 text-white shadow-xs whitespace-nowrap';
+        document.getElementById('tabBtnMaster').className = 'btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 whitespace-nowrap';
       });
       document.getElementById('tabBtnMaster').addEventListener('click', () => {
         document.getElementById('viewCalc').classList.add('hidden');
         document.getElementById('viewMaster').classList.remove('hidden');
-        document.getElementById('tabBtnMaster').className = 'btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-sky-600 text-white shadow-xs';
-        document.getElementById('tabBtnCalc').className = 'btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700';
+        document.getElementById('tabBtnMaster').className = 'btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-sky-600 text-white shadow-xs whitespace-nowrap';
+        document.getElementById('tabBtnCalc').className = 'btn-press px-3 py-1.5 rounded-xl font-black text-xs bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 whitespace-nowrap';
       });
 
-      // ルート選択
       document.querySelectorAll('.route-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.routeType = btn.dataset.route;
@@ -1613,13 +1645,11 @@
         });
       });
 
-      // 自動選定に戻す
       document.getElementById('btnResetSelectedSize').addEventListener('click', () => {
         state.selectedCandidateKey = null;
         recalculateAll();
       });
 
-      // 絞込
       document.getElementById('selCalcCatFilter').addEventListener('change', updateCalcCableDropdown);
       document.getElementById('inpCalcKeyword').addEventListener('input', updateCalcCableDropdown);
 
@@ -1646,7 +1676,6 @@
         renderRegisteredMasterList();
       });
 
-      // ケーブル追加
       document.getElementById('btnAddCalcCable').addEventListener('click', () => {
         const id = document.getElementById('selCalcCable').value;
         const m = loadMasterList().find((x) => x.id === id);
@@ -1670,7 +1699,6 @@
         });
       });
 
-      // マスタ個別登録・編集
       document.getElementById('btnSaveMasterItem').addEventListener('click', () => {
         const editId = document.getElementById('inpMasterEditId').value;
         const mode = document.getElementById('selMasterCatPreset').value;
@@ -1712,7 +1740,6 @@
         document.getElementById('btnCancelMasterEdit').classList.add('hidden');
       });
 
-      // カテゴリ名編集モーダル確定
       const closeEditCat = () => document.getElementById('editCatModal').classList.add('hidden');
       document.getElementById('btnCloseEditCat').addEventListener('click', closeEditCat);
       document.getElementById('btnCancelEditCat').addEventListener('click', closeEditCat);
@@ -1740,12 +1767,10 @@
         }
       });
 
-      // Googleスプレッドシート同期
       document.getElementById('btnSyncSheet').addEventListener('click', () => {
         syncFromGoogleSheet(document.getElementById('inpSheetCsvUrl').value, false);
       });
 
-      // CSV一括取込・保存・携帯版コピー
       document.getElementById('btnImportBulkCsv').addEventListener('click', () => {
         const raw = document.getElementById('inpBulkCsv').value.trim();
         const imported = parseCsvText(raw);
@@ -1776,7 +1801,6 @@
         showToast('CSVバックアップを保存しました');
       });
 
-      // PDF出力モーダル
       document.getElementById('btnOpenPdfModal').addEventListener('click', () => {
         if (state.cables.length === 0) {
           showToast('先にケーブルを追加してください');
@@ -1812,7 +1836,6 @@
         setTimeout(() => window.print(), 150);
       });
 
-      // 確認モーダル
       document.getElementById('btnConfirmCancel').addEventListener('click', () => {
         document.getElementById('confirmModal').classList.add('hidden');
         confirmCallback = null;
@@ -1823,7 +1846,6 @@
         confirmCallback = null;
       });
 
-      // 履歴モーダル開閉・クリア
       const openHistory = () => {
         renderHistoryModalList();
         document.getElementById('historyModal').classList.remove('hidden');
