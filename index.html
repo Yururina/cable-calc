@@ -37,6 +37,8 @@
         min-height: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       #printReportArea {
         display: block !important;
@@ -498,17 +500,17 @@
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">系統名・ルート名</label>
-            <input type="text" id="pdfRouteName" placeholder="例: 主幹線ラックA" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">系統・区間</label>
+            <input type="text" id="pdfRouteName" placeholder="例: 4F 実験室6" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
           </div>
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">担当者</label>
-            <input type="text" id="pdfAuthor" placeholder="例: 山田" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">作成担当</label>
+            <input type="text" id="pdfAuthor" placeholder="例: 施工管理 担当" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
           </div>
         </div>
         <div>
-          <label class="block text-[11px] font-extrabold text-slate-600 mb-1">備考（任意）</label>
-          <textarea id="pdfNote" rows="2" placeholder="予備スペース・特記事項など" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold"></textarea>
+          <label class="block text-[11px] font-extrabold text-slate-600 mb-1">特記・備考（任意）</label>
+          <textarea id="pdfNote" rows="2" placeholder="特記事項なし" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold"></textarea>
         </div>
         <button id="btnExecutePrint" type="button" class="btn-press w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded-xl shadow">
           印刷画面を開いて PDF保存
@@ -518,38 +520,112 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- 印刷用A4帳票エリア（通常画面では非表示） -->
+  <!-- 印刷用A4帳票エリア（完成形デザイン） -->
   <!-- ======================================================================= -->
-  <div id="printReportArea" class="hidden print:block text-slate-900 space-y-4">
-    <div class="border-b-2 border-slate-900 pb-2 flex items-end justify-between">
+  <div id="printReportArea" class="hidden print:block text-slate-900 bg-white">
+    <!-- ヘッダー -->
+    <div class="flex items-end justify-between border-b-2 border-slate-900 pb-2 mb-3">
       <div>
-        <h2 class="text-xl font-black">ケーブル収容計算書</h2>
-        <div id="prMetaProj" class="text-xs font-bold mt-1"></div>
+        <div class="text-[10px] font-bold text-slate-500">計装・電気設備工事 施工検討資料</div>
+        <h2 class="text-xl font-black tracking-tight text-slate-950">ケーブル収容計算＆サイズ選定書</h2>
       </div>
-      <div id="prMetaDate" class="text-xs font-bold"></div>
+      <div class="text-right text-[10px] font-bold text-slate-700 leading-relaxed">
+        <div id="prMetaDate">作成日：-</div>
+        <div id="prMetaAuthor">作成担当：-</div>
+      </div>
     </div>
-    <div class="bg-slate-100 border border-slate-400 rounded-lg p-3 space-y-1">
-      <div id="prCond" class="text-xs font-bold"></div>
-      <div id="prResult" class="text-lg font-black"></div>
-      <div id="prMetrics" class="text-xs font-mono-num font-bold"></div>
+
+    <!-- 基本情報テーブル -->
+    <table class="w-full border-collapse text-[11px] mb-3.5">
+      <tbody>
+        <tr>
+          <th class="border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-left font-bold w-24">工事名称</th>
+          <td id="prProjName" class="border border-slate-300 px-2.5 py-1.5 font-bold">(未指定)</td>
+          <th class="border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-left font-bold w-24">系統・区間</th>
+          <td id="prRouteName" class="border border-slate-300 px-2.5 py-1.5 font-bold">-</td>
+        </tr>
+        <tr>
+          <th class="border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-left font-bold">特記・備考</th>
+          <td id="prNote" colspan="3" class="border border-slate-300 px-2.5 py-1.5 font-medium">特記事項なし</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- セクション1：検討条件および判定結果 -->
+    <div class="bg-slate-900 text-white text-[11px] font-black px-3 py-1 rounded-t-sm">
+      1. 検討条件および判定結果
     </div>
-    <!-- PDF印刷用の断面シミュレーション図 -->
-    <div class="border border-slate-400 rounded-lg p-2 bg-slate-900">
-      <div id="prSvgCaption" class="text-[11px] font-bold text-slate-200 mb-1">断面シミュレーション</div>
-      <div id="prSvgBox" class="w-full max-w-[420px] mx-auto aspect-[16/9] bg-slate-950 rounded flex items-center justify-center overflow-hidden"></div>
+    <div class="border border-slate-300 rounded-b-sm p-3 mb-3 space-y-2.5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-bold text-slate-500">最適サイズ自動選定 結果</div>
+          <div id="prResultTitle" class="text-base font-black text-slate-950 mt-0.5">-</div>
+        </div>
+        <span id="prStatusBadge" class="shrink-0 px-3 py-1 rounded text-[11px] font-black border">-</span>
+      </div>
+
+      <!-- 3つのKPIカード -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="border border-slate-300 rounded px-2.5 py-2 bg-white">
+          <div class="text-[9px] font-bold text-slate-500">断面積占積率</div>
+          <div id="prKpiSpace" class="text-xs font-mono-num font-black text-slate-900 mt-0.5">-</div>
+        </div>
+        <div class="border border-slate-300 rounded px-2.5 py-2 bg-white">
+          <div class="text-[9px] font-bold text-slate-500">断面積（使用 / 有効）</div>
+          <div id="prKpiArea" class="text-xs font-mono-num font-black text-slate-900 mt-0.5">-</div>
+        </div>
+        <div class="border border-slate-300 rounded px-2.5 py-2 bg-white">
+          <div class="text-[9px] font-bold text-slate-500">ケーブル外径合計幅</div>
+          <div id="prKpiWidth" class="text-xs font-mono-num font-black text-slate-900 mt-0.5">-</div>
+        </div>
+      </div>
     </div>
-    <table class="w-full border-collapse text-xs">
+
+    <!-- 断面収容イメージ ＆ 適用設計基準・算出根拠 -->
+    <div class="grid grid-cols-12 gap-2.5 mb-3.5">
+      <div class="col-span-5 border border-slate-300 rounded p-2">
+        <div class="text-[10px] font-black text-slate-800 mb-1">■ 断面収容イメージ</div>
+        <div id="prSvgBox" class="w-full aspect-[16/10] bg-slate-950 rounded flex items-center justify-center overflow-hidden"></div>
+        <div id="prSvgCaption" class="text-[9px] font-mono-num font-bold text-slate-600 text-center mt-1">-</div>
+      </div>
+      <div class="col-span-7 border border-slate-300 rounded p-2.5">
+        <div class="text-[10px] font-black text-slate-800 mb-1.5">■ 適用設計基準・算出根拠</div>
+        <ul id="prBasisList" class="text-[10px] font-medium text-slate-700 space-y-1 leading-relaxed list-disc pl-4"></ul>
+      </div>
+    </div>
+
+    <!-- セクション2：収容ケーブル構成明細表 -->
+    <div class="bg-slate-900 text-white text-[11px] font-black px-3 py-1 rounded-t-sm">
+      2. 収容ケーブル構成明細表
+    </div>
+    <table class="w-full border-collapse text-[10px] mb-2">
       <thead>
-        <tr class="bg-slate-200">
-          <th class="border border-slate-400 px-2 py-1 text-left">ケーブル名称</th>
-          <th class="border border-slate-400 px-2 py-1 text-right">仕上外径(mm)</th>
-          <th class="border border-slate-400 px-2 py-1 text-right">概算質量(kg/km)</th>
-          <th class="border border-slate-400 px-2 py-1 text-right">本数(条)</th>
+        <tr class="bg-slate-100 text-slate-800">
+          <th class="border border-slate-300 px-1.5 py-1.5 text-center w-8">No.</th>
+          <th class="border border-slate-300 px-2 py-1.5 text-left w-16">区分</th>
+          <th class="border border-slate-300 px-2 py-1.5 text-left">ケーブル型式・サイズ</th>
+          <th class="border border-slate-300 px-1.5 py-1.5 text-right w-14">仕上外径<br>(mm)</th>
+          <th class="border border-slate-300 px-1.5 py-1.5 text-right w-16">概算質量<br>(kg/km)</th>
+          <th class="border border-slate-300 px-1.5 py-1.5 text-right w-12">本数<br>(本)</th>
+          <th class="border border-slate-300 px-1.5 py-1.5 text-right w-16">断面積小計<br>(mm²)</th>
+          <th class="border border-slate-300 px-1.5 py-1.5 text-right w-18">単位重量小計<br>(kg/m)</th>
         </tr>
       </thead>
-      <tbody id="prCableRows"></tbody>
+      <tbody id="prCableRows" class="font-mono-num"></tbody>
+      <tfoot>
+        <tr class="bg-slate-100 font-black">
+          <td colspan="5" class="border border-slate-300 px-2 py-1.5 text-right">合　計</td>
+          <td id="prSumQty" class="border border-slate-300 px-1.5 py-1.5 text-right font-mono-num">-</td>
+          <td id="prSumArea" class="border border-slate-300 px-1.5 py-1.5 text-right font-mono-num">-</td>
+          <td id="prSumWeight" class="border border-slate-300 px-1.5 py-1.5 text-right font-mono-num">-</td>
+        </tr>
+      </tfoot>
     </table>
-    <div id="prNote" class="text-xs font-bold pt-2"></div>
+
+    <!-- フッター注記 -->
+    <div class="text-[8.5px] text-slate-500 leading-snug pt-1">
+      ※ ケーブルラック許容静荷重はメーカー標準値（SR:高さ70mm / QR:高さ100mm）、水平支持間隔は国土交通省 公共建築工事標準仕様書（2.0m以下）に準拠。
+    </div>
   </div>
 
   <!-- ======================================================================= -->
@@ -1266,41 +1342,44 @@
             const allowKgf = Math.round((spec.load1m * (w / 400) / Math.max(0.5, state.intervalM)) * 10) / 10;
             const spanKgf = totals.weightPerM * state.intervalM;
             const ok = spacePct <= 40 && spanKgf <= allowKgf && totals.maxD <= spec.h;
-            list.push({ key: `${type}-${w}`, label: `${type}-${w}`, kind: 'rect', w, h: spec.h, spacePct, limitPct: 40, hasWeight: true, spanKgf, allowKgf, ok });
+            list.push({ key: `${type}-${w}`, label: `${type}-${w}`, kind: 'rect', w, h: spec.h, maxArea, spacePct, limitPct: 40, hasWeight: true, spanKgf, allowKgf, ok });
           });
         });
       } else if (state.routeType === 'baby') {
         BABY_WIDTHS.forEach((w) => {
           const h = 45;
-          const spacePct = (totals.area / (w * h)) * 100;
+          const maxArea = w * h;
+          const spacePct = (totals.area / maxArea) * 100;
           const allowKgf = Math.round((20 / Math.max(0.5, state.intervalM)) * 10) / 10;
           const spanKgf = totals.weightPerM * state.intervalM;
           const ok = spacePct <= 40 && spanKgf <= allowKgf && totals.widthSum <= w * state.babyLayers;
-          list.push({ key: `BABY-${w}`, label: `ベビー 幅${w}`, kind: 'rect', w, h, spacePct, limitPct: 40, hasWeight: true, spanKgf, allowKgf, ok });
+          list.push({ key: `BABY-${w}`, label: `ベビー 幅${w}`, kind: 'rect', w, h, maxArea, spacePct, limitPct: 40, hasWeight: true, spanKgf, allowKgf, ok });
         });
       } else if (state.routeType === 'ht') {
         HT_MODELS.forEach((m) => {
-          const totalArea = circleArea(m.innerD) * (m.sides || 1);
-          const spacePct = (totals.area / totalArea) * 100;
+          const maxArea = circleArea(m.innerD) * (m.sides || 1);
+          const spacePct = (totals.area / maxArea) * 100;
           const spanKgf = totals.weightPerM * state.intervalM;
           const ok = spacePct <= state.htWcLimitPct && spanKgf <= m.allowKgf && totals.maxD < m.innerD * 0.94;
-          list.push({ key: m.id, label: m.label || m.id, kind: 'circle', d: m.innerD, spacePct, limitPct: state.htWcLimitPct, hasWeight: true, spanKgf, allowKgf: m.allowKgf, ok });
+          list.push({ key: m.id, label: m.label || m.id, kind: 'circle', d: m.innerD, maxArea, spacePct, limitPct: state.htWcLimitPct, hasWeight: true, spanKgf, allowKgf: m.allowKgf, ok });
         });
       } else if (state.routeType === 'wc') {
         WC_MODELS.forEach((m) => {
-          const spacePct = (totals.area / circleArea(m.innerD)) * 100;
+          const maxArea = circleArea(m.innerD);
+          const spacePct = (totals.area / maxArea) * 100;
           const spanKgf = totals.weightPerM * state.intervalM;
           const ok = spacePct <= state.htWcLimitPct && spanKgf <= m.allowKgf && totals.maxD < m.innerD * 0.94;
-          list.push({ key: m.id, label: m.id, kind: 'circle', d: m.innerD, spacePct, limitPct: state.htWcLimitPct, hasWeight: true, spanKgf, allowKgf: m.allowKgf, ok });
+          list.push({ key: m.id, label: m.id, kind: 'circle', d: m.innerD, maxArea, spacePct, limitPct: state.htWcLimitPct, hasWeight: true, spanKgf, allowKgf: m.allowKgf, ok });
         });
       } else {
         const pipes = state.routeType === 'conduit_e' ? CONDUIT_E : state.routeType === 'conduit_g' ? CONDUIT_G : PF_PIPES;
         const allSame = state.cables.length > 0 && state.cables.every((c) => c.name === state.cables[0].name);
         const limitPct = state.pipeStrict32 ? 32 : (allSame ? 48 : 32);
         pipes.forEach((p) => {
-          const spacePct = (totals.area / circleArea(p.innerD)) * 100;
+          const maxArea = circleArea(p.innerD);
+          const spacePct = (totals.area / maxArea) * 100;
           const ok = spacePct <= limitPct && totals.maxD < p.innerD * 0.94;
-          list.push({ key: p.id, label: p.id, kind: 'circle', d: p.innerD, spacePct, limitPct, hasWeight: false, spanKgf: 0, allowKgf: 0, ok });
+          list.push({ key: p.id, label: p.id, kind: 'circle', d: p.innerD, maxArea, spacePct, limitPct, hasWeight: false, spanKgf: 0, allowKgf: 0, ok });
         });
       }
       return list;
@@ -1388,7 +1467,7 @@
           packCy = bendY;
           scale = (packR * 2) / cand.d;
         } else {
-          inner += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/>`;
+          inner += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0f172a" stroke="#fbbf24" stroke-width="5"/>`;
           packR = R - 5;
           packCx = cx;
           packCy = cy;
@@ -1816,7 +1895,7 @@
         showToast('CSVバックアップを保存しました');
       });
 
-      // PDF出力モーダル
+      // PDF出力モーダル（完成形帳票の組み立て）
       document.getElementById('btnOpenPdfModal').addEventListener('click', () => {
         if (state.cables.length === 0) {
           showToast('先にケーブルを追加してください');
@@ -1828,32 +1907,86 @@
         document.getElementById('pdfModal').classList.add('hidden');
       });
       document.getElementById('btnExecutePrint').addEventListener('click', () => {
-        const proj = document.getElementById('pdfProjName').value || '-';
-        const rt = document.getElementById('pdfRouteName').value || '-';
-        const au = document.getElementById('pdfAuthor').value || '-';
-        const note = document.getElementById('pdfNote').value || '';
+        const proj = (document.getElementById('pdfProjName').value || '').trim() || '(未指定)';
+        const rt = (document.getElementById('pdfRouteName').value || '').trim() || '-';
+        const au = (document.getElementById('pdfAuthor').value || '').trim() || '施工管理 担当';
+        const note = (document.getElementById('pdfNote').value || '').trim() || '特記事項なし';
         const cand = state.lastDisplayCandidate;
+        const totals = getTotals();
 
-        document.getElementById('prMetaProj').textContent = `工事名：${proj} ／ 系統：${rt} ／ 担当：${au}`;
-        document.getElementById('prMetaDate').textContent = `出力日：${new Date().toLocaleDateString('ja-JP')}`;
-        document.getElementById('prCond').textContent = `検討条件：${document.getElementById('resultConditionLabel').textContent}`;
-        document.getElementById('prResult').textContent = cand ? `選定サイズ：${cand.label}（${cand.ok ? 'OK' : '超過'}）` : '-';
-        document.getElementById('prMetrics').textContent = document.getElementById('resultDetailLine').textContent;
-        document.getElementById('prCableRows').innerHTML = state.cables.map((c) => `
-          <tr>
-            <td class="border border-slate-400 px-2 py-1">${escapeHtml(c.name)}</td>
-            <td class="border border-slate-400 px-2 py-1 text-right font-mono-num">${c.od}</td>
-            <td class="border border-slate-400 px-2 py-1 text-right font-mono-num">${c.weightPerKm}</td>
-            <td class="border border-slate-400 px-2 py-1 text-right font-mono-num">${c.qty}</td>
-          </tr>
-        `).join('');
-        document.getElementById('prNote').textContent = note ? `備考：${note}` : '';
+        const today = new Date();
+        const dateStr = `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate()}日`;
 
-        // 断面図SVGを印刷用エリアへ複製
-        const srcSvg = document.getElementById('svgContainer').innerHTML;
-        const srcCap = document.getElementById('svgCaption').textContent;
-        document.getElementById('prSvgBox').innerHTML = srcSvg;
-        document.getElementById('prSvgCaption').textContent = `断面シミュレーション：${srcCap}`;
+        document.getElementById('prMetaDate').textContent = `作成日：${dateStr}`;
+        document.getElementById('prMetaAuthor').textContent = `作成担当：${au}`;
+        document.getElementById('prProjName').textContent = proj;
+        document.getElementById('prRouteName').textContent = rt;
+        document.getElementById('prNote').textContent = note;
+
+        if (cand) {
+          const dimText = cand.kind === 'circle'
+            ? `（内径φ${cand.d}mm）`
+            : `（W${cand.w}×H${cand.h}mm）`;
+          document.getElementById('prResultTitle').textContent = `${cand.label} ${dimText} / 上限${cand.limitPct}%`;
+
+          const statusEl = document.getElementById('prStatusBadge');
+          const ratio = cand.spacePct / cand.limitPct;
+          if (!cand.ok) {
+            statusEl.textContent = '判定：NG';
+            statusEl.className = 'shrink-0 px-3 py-1 rounded text-[11px] font-black border bg-rose-100 text-rose-900 border-rose-400';
+          } else if (ratio >= 0.85) {
+            statusEl.textContent = '判定：WARN';
+            statusEl.className = 'shrink-0 px-3 py-1 rounded text-[11px] font-black border bg-emerald-100 text-emerald-900 border-emerald-500';
+          } else {
+            statusEl.textContent = '判定：OK';
+            statusEl.className = 'shrink-0 px-3 py-1 rounded text-[11px] font-black border bg-emerald-100 text-emerald-900 border-emerald-500';
+          }
+
+          document.getElementById('prKpiSpace').textContent = `${cand.spacePct.toFixed(1)}% (上限 ${cand.limitPct}%)`;
+          document.getElementById('prKpiArea').textContent = `${Math.round(totals.area).toLocaleString()} / ${Math.round(cand.maxArea).toLocaleString()} mm²`;
+          document.getElementById('prKpiWidth').textContent = `${totals.widthSum.toFixed(1)} mm`;
+
+          const basisItems = [];
+          if (['conduit_e', 'conduit_g', 'pf'].includes(state.routeType)) {
+            const allSame = state.cables.length > 0 && state.cables.every((c) => c.name === state.cables[0].name);
+            const ruleTxt = state.pipeStrict32
+              ? '内線規程 原則基準（32%以下固定適用）'
+              : (allSame ? '内線規程 同一サイズ特例（48%以下自動適用）' : '内線規程 異種・異径混在（32%以下自動適用）');
+            basisItems.push(`適用規程・基準：${ruleTxt}`);
+            basisItems.push(`電線管・PF管：内線規程（JEAC 8001）準拠（同一太さのみ48%以下 / 異種混在32%以下）`);
+          } else {
+            basisItems.push(`支持間隔：${state.intervalM.toFixed(1)}m（国土交通省標準仕様書 2.0m以下基準）`);
+            basisItems.push(`断面積占積率上限：${cand.limitPct}% / 許容荷重：${cand.allowKgf} kgf（現在荷重 ${cand.spanKgf.toFixed(2)} kgf）`);
+          }
+          basisItems.push(`収容合計：${totals.qtySum}本 ／ 単位総重量：${totals.weightPerM.toFixed(3)} kg/m`);
+          document.getElementById('prBasisList').innerHTML = basisItems.map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+
+          document.getElementById('prSvgBox').innerHTML = document.getElementById('svgContainer').innerHTML;
+          document.getElementById('prSvgCaption').textContent = cand.kind === 'circle'
+            ? `${cand.label} 有効内径 φ${cand.d}mm`
+            : `${cand.label} 内寸 W${cand.w}×H${cand.h}mm`;
+        }
+
+        document.getElementById('prCableRows').innerHTML = state.cables.map((c, idx) => {
+          const areaSub = Math.round(circleArea(c.od) * c.qty);
+          const wtSub = ((c.weightPerKm / 1000) * c.qty).toFixed(3);
+          return `
+            <tr>
+              <td class="border border-slate-300 px-1.5 py-1.5 text-center">${idx + 1}</td>
+              <td class="border border-slate-300 px-2 py-1.5 font-sans">${escapeHtml(c.cat || '-')}</td>
+              <td class="border border-slate-300 px-2 py-1.5 font-sans font-bold">${escapeHtml(c.name)}</td>
+              <td class="border border-slate-300 px-1.5 py-1.5 text-right">${Number(c.od).toFixed(1)}</td>
+              <td class="border border-slate-300 px-1.5 py-1.5 text-right">${c.weightPerKm}</td>
+              <td class="border border-slate-300 px-1.5 py-1.5 text-right font-bold">${c.qty}</td>
+              <td class="border border-slate-300 px-1.5 py-1.5 text-right">${areaSub.toLocaleString()}</td>
+              <td class="border border-slate-300 px-1.5 py-1.5 text-right">${wtSub}</td>
+            </tr>
+          `;
+        }).join('');
+
+        document.getElementById('prSumQty').textContent = `${totals.qtySum} 本`;
+        document.getElementById('prSumArea').textContent = `${Math.round(totals.area).toLocaleString()} mm²`;
+        document.getElementById('prSumWeight').textContent = `${totals.weightPerM.toFixed(3)} kg/m`;
 
         document.getElementById('pdfModal').classList.add('hidden');
 
