@@ -1830,7 +1830,15 @@
           const counts = new Map();
           comboCands.forEach((c) => counts.set(c.label, (counts.get(c.label) || 0) + 1));
           const summaryLabel = Array.from(counts.entries()).map(([k, v]) => `${k}×${v}`).join(', ');
-          return { n: comboCands.length, comboCands, groups, summaryLabel };
+          // 組み合わせ全体の合計有効断面積と、各ルートの最大荷重を算出
+          const totalMaxArea = comboCands.reduce((acc, c) => acc + c.maxArea, 0);
+          const combinedSpacePct = totalMaxArea > 0 ? (totals.area / totalMaxArea) * 100 : 0;
+          const maxSpanKgf = groups.reduce((mx, g) => {
+            const wSum = g.reduce((a, cb) => a + cb.weightPerM, 0);
+            return Math.max(mx, wSum * state.intervalM);
+          }, 0);
+          const maxAllowKgf = comboCands.reduce((mx, c) => Math.max(mx, c.allowKgf || 0), 0);
+          return { n: comboCands.length, comboCands, groups, summaryLabel, totalMaxArea, combinedSpacePct, maxSpanKgf, maxAllowKgf };
         };
 
         if (isManual) {
@@ -1844,6 +1852,10 @@
               combo: combo.comboCands,
               comboGroups: combo.groups,
               label: combo.summaryLabel,
+              maxArea: combo.totalMaxArea,
+              spacePct: combo.combinedSpacePct,
+              spanKgf: combo.maxSpanKgf,
+              allowKgf: combo.maxAllowKgf,
               ok: true,
             };
           } else {
@@ -1861,6 +1873,10 @@
               combo: combo.comboCands,
               comboGroups: combo.groups,
               label: combo.summaryLabel,
+              maxArea: combo.totalMaxArea,
+              spacePct: combo.combinedSpacePct,
+              spanKgf: combo.maxSpanKgf,
+              allowKgf: combo.maxAllowKgf,
               ok: true,
             };
           } else {
@@ -1883,23 +1899,19 @@
       badge.textContent = active.ok ? (active.splitCount >= 2 ? '判定 OK (分割)' : '判定 OK') : '上限超過';
       badge.className = `shrink-0 px-3 py-1.5 rounded-xl font-black text-xs text-white whitespace-nowrap ${active.ok ? 'bg-emerald-600' : 'bg-rose-600'}`;
       detail.textContent = active.hasWeight
-        ? `占積率 ${active.spacePct.toFixed(1)}% (上限${active.limitPct}%) ／ 荷重 ${active.spanKgf.toFixed(2)} / ${active.allowKgf} kgf${active.splitCount >= 2 ? ' [1本あたり]' : ''}`
-        : `占積率 ${active.spacePct.toFixed(1)}% (内線規程上限 ${active.limitPct}%)${active.splitCount >= 2 ? ' [1本あたり]' : ''}`;
+        ? `占積率 ${active.spacePct.toFixed(1)}% (上限${active.limitPct}%) ／ 荷重 ${active.spanKgf.toFixed(2)} / ${active.allowKgf} kgf${active.splitCount >= 2 ? ' [分割後]' : ''}`
+        : `占積率 ${active.spacePct.toFixed(1)}% (内線規程上限 ${active.limitPct}%)${active.splitCount >= 2 ? ' [分割後]' : ''}`;
 
-      // 占積率ゲージ更新
-      const spPct = Math.min(100, (active.spacePct / active.limitPct) * 100);
       document.getElementById('gaugeSpaceText').textContent = `${active.spacePct.toFixed(1)}% / 上限${active.limitPct}%`;
       const spBar = document.getElementById('gaugeSpaceBar');
-      spBar.style.width = `${spPct}%`;
-      spBar.className = `h-full transition-all duration-200 ${active.spacePct <= active.limitPct ? 'bg-emerald-500' : 'bg-rose-600'}`;
+      spBar.style.width = `${Math.min(100, (active.spacePct / active.limitPct) * 100)}%`;
+      spBar.className = `h-full transition-all duration-200 ${active.spacePct > active.limitPct ? 'bg-rose-600' : 'bg-emerald-500'}`;
 
-      // 荷重ゲージ更新
       if (active.hasWeight) {
-        const wtPct = Math.min(100, (active.spanKgf / active.allowKgf) * 100);
         document.getElementById('gaugeWeightText').textContent = `${active.spanKgf.toFixed(2)} / ${active.allowKgf} kgf`;
         const wtBar = document.getElementById('gaugeWeightBar');
-        wtBar.style.width = `${wtPct}%`;
-        wtBar.className = `h-full transition-all duration-200 ${active.spanKgf <= active.allowKgf ? 'bg-sky-500' : 'bg-rose-600'}`;
+        wtBar.style.width = `${Math.min(100, (active.spanKgf / active.allowKgf) * 100)}%`;
+        wtBar.className = `h-full transition-all duration-200 ${active.spanKgf > active.allowKgf ? 'bg-rose-600' : 'bg-sky-500'}`;
       } else {
         document.getElementById('gaugeWeightText').textContent = '規定なし';
         document.getElementById('gaugeWeightBar').style.width = '0%';
