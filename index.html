@@ -1820,7 +1820,7 @@
 
         document.getElementById('prMetaProj').textContent = `工事名：${proj} ／ 系統：${rt} ／ 担当：${au}`;
         document.getElementById('prMetaDate').textContent = `出力日：${new Date().toLocaleDateString('ja-JP')}`;
-        document.getElementById('prCond').textContent = `検討条件：${document.getElementById('step1Badge').textContent}`;
+        document.getElementById('prCond').textContent = `検討条件：${document.getElementById('resultConditionLabel').textContent}`;
         document.getElementById('prResult').textContent = cand ? `選定サイズ：${cand.label}（${cand.ok ? 'OK' : '超過'}）` : '-';
         document.getElementById('prMetrics').textContent = document.getElementById('resultDetailLine').textContent;
         document.getElementById('prCableRows').innerHTML = state.cables.map((c) => `
