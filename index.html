@@ -1361,7 +1361,7 @@
           const spacePct = (totals.area / maxArea) * 100;
           const spanKgf = totals.weightPerM * state.intervalM;
           const ok = spacePct <= state.htWcLimitPct && spanKgf <= m.allowKgf && totals.maxD < m.innerD * 0.94;
-          list.push({ key: m.id, label: m.label || m.id, kind: 'circle', d: m.innerD, maxArea, spacePct, limitPct: state.htWcLimitPct, hasWeight: true, spanKgf, allowKgf: m.allowKgf, ok });
+          list.push({ key: m.id, label: m.label || m.id, kind: 'circle', d: m.innerD, sides: m.sides || 1, maxArea, spacePct, limitPct: state.htWcLimitPct, hasWeight: true, spanKgf, allowKgf: m.allowKgf, ok });
         });
       } else if (state.routeType === 'wc') {
         WC_MODELS.forEach((m) => {
@@ -1403,23 +1403,40 @@
       });
       flat.sort((a, b) => b.d - a.d);
 
-      const vbW = 400, vbH = 225;
+      const vbW = 400, vbH = 248;
       let inner = '';
+
+      // 共通の実寸方眼グリッド（10mmマス相当の背景）とルート別スケール設定
+      const gridStepPx = 20;
+      let gridSvg = '';
+      for (let gx = gridStepPx; gx < vbW; gx += gridStepPx) {
+        gridSvg += `<line x1="${gx}" y1="0" x2="${gx}" y2="${vbH}" stroke="#1e293b" stroke-width="0.8"/>`;
+      }
+      for (let gy = gridStepPx; gy < vbH; gy += gridStepPx) {
+        gridSvg += `<line x1="0" y1="${gy}" x2="${vbW}" y2="${gy}" stroke="#1e293b" stroke-width="0.8"/>`;
+      }
+      inner += gridSvg;
 
       if (cand.kind === 'rect') {
         cap.textContent = `${cand.label} (内寸 W${cand.w} × H${cand.h}mm)`;
+        // ラック幅とケーブル径を完全に同一縮尺（1mm = scale px）で描画
         const scale = Math.min((vbW - 64) / cand.w, (vbH - 72) / cand.h);
         const rw = cand.w * scale;
         const rh = cand.h * scale;
         const ox = (vbW - rw) / 2;
-        const oy = state.routeType === 'baby' ? (vbH - 48 - rh) : (vbH - 28 - rh);
+        const oy = state.routeType === 'baby' ? (vbH - 48 - rh) : (vbH - 34 - rh);
 
         if (state.routeType === 'baby') {
           inner += `<path d="M ${ox - 4} ${oy} L ${ox - 4} ${oy + rh} L ${ox + rw + 4} ${oy + rh} L ${ox + rw + 4} ${oy}" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
           inner += `<rect x="${ox + rw / 2 - 14}" y="${oy + rh + 4}" width="28" height="10" rx="2" fill="#64748b"/>`;
         } else {
-          inner += `<path d="M ${ox - 3} ${oy} L ${ox - 3} ${oy + rh} L ${ox + rw + 3} ${oy + rh} L ${ox + rw + 3} ${oy}" fill="#0f172a" stroke="#94a3b8" stroke-width="4" stroke-linejoin="round"/>`;
+          inner += `<path d="M ${ox - 3} ${oy} L ${ox - 3} ${oy + rh} L ${ox + rw + 3} ${oy + rh} L ${ox + rw + 3} ${oy}" fill="#0f172a" fill-opacity="0.75" stroke="#94a3b8" stroke-width="4" stroke-linejoin="round"/>`;
         }
+
+        // 幅寸法線
+        const dimY = oy + rh + (state.routeType === 'baby' ? 26 : 16);
+        inner += `<line x1="${ox}" y1="${dimY}" x2="${ox + rw}" y2="${dimY}" stroke="#64748b" stroke-width="1"/>`;
+        inner += `<text x="${vbW / 2}" y="${dimY + 11}" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">W ${cand.w} mm</text>`;
 
         let cx = ox + 2;
         let cy = oy + rh - 1;
@@ -1438,55 +1455,120 @@
         });
       } else {
         cap.textContent = `${cand.label} (内径 φ${cand.d}mm)`;
-        const R = 70;
+        // ルート種別ごとの最大内径を基準に同一縮尺（1mm = scale px）を算出
+        const refMaxD = state.routeType === 'ht' ? 80 : state.routeType === 'wc' ? 80 : state.routeType === 'conduit_e' ? 73.2 : state.routeType === 'conduit_g' ? 82.5 : 54;
+        const maxR = 72;
+        const scale = (maxR * 2) / refMaxD;
+        const R = Math.max(16, (cand.d / 2) * scale);
         const cx = vbW / 2;
-        const cy = vbH / 2 + 8;
-        let packR = R - 4;
+        const cy = vbH / 2 - 4;
+        let packR = R - 2;
         let packCx = cx;
         let packCy = cy;
-        let scale = (packR * 2) / cand.d;
 
         if (state.routeType === 'ht') {
+          const isDouble = (cand.sides || 1) === 2;
+          if (isDouble) {
+            // HTW（両側）：中央の支柱（縦棒）を挟んで左右に同縮尺のD字ループを描画
+            const px = cx;
+            const loopR = R;
+            packR = loopR - 2;
+            inner += `<path d="M ${px} ${cy - loopR} A ${loopR} ${loopR} 0 1 0 ${px} ${cy + loopR}" fill="#0f172a" fill-opacity="0.75" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>`;
+            inner += `<path d="M ${px} ${cy - loopR} A ${loopR} ${loopR} 0 1 1 ${px} ${cy + loopR}" fill="#0f172a" fill-opacity="0.75" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>`;
+            inner += `<path d="M ${px} ${cy - loopR - 10} L ${px} ${cy + loopR + 10}" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>`;
+            inner += `<text x="${px - loopR - 14}" y="${cy - loopR - 2}" text-anchor="end" fill="#38bdf8" font-size="10.5" font-weight="900">左ループ</text>`;
+            inner += `<text x="${px + loopR + 14}" y="${cy - loopR - 2}" text-anchor="start" fill="#38bdf8" font-size="10.5" font-weight="900">右ループ</text>`;
+
+            const placedL = [];
+            const placedR = [];
+            const leftList = [];
+            const rightList = [];
+            flat.slice(0, 120).forEach((cb, idx) => {
+              if (idx % 2 === 0) leftList.push(cb);
+              else rightList.push(cb);
+            });
+
+            const packSide = (list, placed, isRight) => {
+              const pCx = px;
+              const step = 1.5;
+              const minGap = isRight ? 5 : -5;
+              for (let i = 0; i < list.length; i++) {
+                const r = Math.max(1.5, (list[i].d / 2) * scale);
+                let found = false;
+                for (let py = cy + packR - r; py >= cy - packR + r && !found; py -= step) {
+                  if (isRight) {
+                    for (let x = pCx + minGap + r; x <= pCx + packR - r; x += step) {
+                      if (Math.hypot(x - pCx, py - cy) + r > packR) continue;
+                      if (!placed.some((p) => Math.hypot(x - p.x, py - p.y) < p.r + r - 0.5)) {
+                        placed.push({ x, y: py, r, color: list[i].color });
+                        found = true;
+                        break;
+                      }
+                    }
+                  } else {
+                    for (let x = pCx + minGap - r; x >= pCx - packR + r; x -= step) {
+                      if (Math.hypot(x - pCx, py - cy) + r > packR) continue;
+                      if (!placed.some((p) => Math.hypot(x - p.x, py - p.y) < p.r + r - 0.5)) {
+                        placed.push({ x, y: py, r, color: list[i].color });
+                        found = true;
+                        break;
+                      }
+                    }
+                  }
+                }
+              }
+            };
+
+            packSide(leftList, placedL, false);
+            packSide(rightList, placedR, true);
+            [...placedL, ...placedR].forEach((p) => {
+              inner += `<circle cx="${p.x}" cy="${p.y}" r="${Math.max(1.5, p.r - 0.3)}" fill="${p.color}" fill-opacity="0.92" stroke="#0f172a" stroke-width="0.6"/>`;
+            });
+            if (cand.hasWeight && cand.spanKgf > cand.allowKgf) {
+              inner += `<rect x="${vbW - 154}" y="10" width="144" height="22" rx="11" fill="#be123c" fill-opacity="0.92" stroke="#fda4af" stroke-width="1"/>`;
+              inner += `<text x="${vbW - 82}" y="24.5" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">⚠ 荷重超過 ${cand.spanKgf.toFixed(1)}/${cand.allowKgf}kg</text>`;
+            }
+            box.innerHTML = `<svg viewBox="0 0 ${vbW} ${vbH}" class="w-full h-full">${inner}</svg>`;
+            return;
+          }
+
           const px = cx + R * 0.8;
-          inner += `<path d="M ${px} ${cy - R} L ${px} ${cy + R}" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>`;
-          inner += `<path d="M ${px} ${cy - R + 8} A ${R - 8} ${R - 8} 0 1 0 ${px} ${cy + R - 8}" fill="#0f172a" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>`;
-          packR = R - 14;
+          inner += `<path d="M ${px} ${cy - R - 6} L ${px} ${cy + R + 6}" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>`;
+          inner += `<path d="M ${px} ${cy - R} A ${R} ${R} 0 1 0 ${px} ${cy + R}" fill="#0f172a" fill-opacity="0.75" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>`;
+          packR = R - 2;
           packCx = px - 2;
           packCy = cy;
-          scale = (packR * 2) / cand.d;
         } else if (state.routeType === 'wc') {
-          const lx = cx - R * 0.72;
-          const rx = cx + R * 0.72;
-          const topY = 44;
-          const bendY = cy + 6;
-          inner += `<circle cx="${lx}" cy="${topY}" r="9" fill="#cbd5e1"/>`;
-          inner += `<circle cx="${lx}" cy="${topY}" r="4" fill="#0f172a"/>`;
-          inner += `<path d="M ${lx} ${topY + 10} L ${lx} ${bendY} A ${R * 0.72} ${R * 0.72} 0 0 0 ${rx} ${bendY} L ${rx} ${topY + 34}" fill="none" stroke="#facc15" stroke-width="11" stroke-linecap="round"/>`;
-          packR = R * 0.6;
+          const lx = cx - R;
+          const rx = cx + R;
+          const topY = Math.max(42, cy - R - 24);
+          const bendY = cy + 2;
+          inner += `<circle cx="${lx}" cy="${topY}" r="7" fill="#cbd5e1"/>`;
+          inner += `<circle cx="${lx}" cy="${topY}" r="3" fill="#0f172a"/>`;
+          inner += `<path d="M ${lx} ${topY + 7} L ${lx} ${bendY} A ${R} ${R} 0 0 0 ${rx} ${bendY} L ${rx} ${topY + 22}" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>`;
+          packR = R - 2;
           packCx = cx;
           packCy = bendY;
-          scale = (packR * 2) / cand.d;
         } else {
-          inner += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0f172a" stroke="#fbbf24" stroke-width="5"/>`;
-          packR = R - 5;
+          inner += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0f172a" fill-opacity="0.75" stroke="#fbbf24" stroke-width="4.5"/>`;
+          packR = R - 2;
           packCx = cx;
           packCy = cy;
-          scale = (packR * 2) / cand.d;
         }
 
         const placed = [];
         for (let i = 0; i < Math.min(flat.length, 100); i++) {
-          const r = (flat[i].d / 2) * scale;
+          const r = Math.max(1.4, (flat[i].d / 2) * scale);
           let found = false;
-          const minX = state.routeType === 'ht' ? -packR : -packR;
+          const minX = -packR;
           const maxX = state.routeType === 'ht' ? -r - 4 : packR;
-          for (let py = packCy + packR - r - 2; py >= packCy - packR + r + 2 && !found; py -= Math.max(2, r * 0.55)) {
-            for (let px = packCx + minX + r + 2; px <= packCx + maxX - (state.routeType === 'ht' ? 0 : r + 2); px += Math.max(2, r * 0.55)) {
+          for (let py = packCy + packR - r - 1; py >= packCy - packR + r + 1 && !found; py -= Math.max(1.8, r * 0.5)) {
+            for (let px = packCx + minX + r + 1; px <= packCx + maxX - (state.routeType === 'ht' ? 0 : r + 1); px += Math.max(1.8, r * 0.5)) {
               if (state.routeType === 'ht') {
-                if (Math.hypot(px - packCx, py - packCy) + r > packR - 2) continue;
-                if (px + r > packCx - 4) continue;
+                if (Math.hypot(px - packCx, py - packCy) + r > packR - 1) continue;
+                if (px + r > packCx - 3) continue;
               } else {
-                if (Math.hypot(px - packCx, py - packCy) + r > packR - 2) continue;
+                if (Math.hypot(px - packCx, py - packCy) + r > packR - 1) continue;
               }
               const hit = placed.some((p) => Math.hypot(px - p.x, py - p.y) < p.r + r - 0.3);
               if (!hit) {
@@ -1498,8 +1580,13 @@
           }
         }
         placed.forEach((p) => {
-          inner += `<circle cx="${p.x}" cy="${p.y}" r="${Math.max(1.5, p.r - 0.4)}" fill="${p.color}" fill-opacity="0.92" stroke="#0f172a" stroke-width="0.6"/>`;
+          inner += `<circle cx="${p.x}" cy="${p.y}" r="${Math.max(1.5, p.r - 0.3)}" fill="${p.color}" fill-opacity="0.92" stroke="#0f172a" stroke-width="0.6"/>`;
         });
+      }
+
+      if (cand.hasWeight && cand.spanKgf > cand.allowKgf) {
+        inner += `<rect x="${vbW - 154}" y="10" width="144" height="22" rx="11" fill="#be123c" fill-opacity="0.92" stroke="#fda4af" stroke-width="1"/>`;
+        inner += `<text x="${vbW - 82}" y="24.5" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">⚠ 荷重超過 ${cand.spanKgf.toFixed(1)}/${cand.allowKgf}kg</text>`;
       }
 
       box.innerHTML = `<svg viewBox="0 0 ${vbW} ${vbH}" class="w-full h-full">${inner}</svg>`;
@@ -1955,7 +2042,7 @@
             basisItems.push(`適用規程・基準：${ruleTxt}`);
             basisItems.push(`電線管・PF管：内線規程（JEAC 8001）準拠（同一太さのみ48%以下 / 異種混在32%以下）`);
           } else {
-            basisItems.push(`支持間隔：${state.intervalM.toFixed(1)}m（国土交通省標準仕様書 2.0m以下基準）`);
+            basisItems.push(`支持間隔：${(Number(state.intervalM) || 2.0).toFixed(1)}m（国土交通省標準仕様書 2.0m以下基準）`);
             basisItems.push(`断面積占積率上限：${cand.limitPct}% / 許容荷重：${cand.allowKgf} kgf（現在荷重 ${cand.spanKgf.toFixed(2)} kgf）`);
           }
           basisItems.push(`収容合計：${totals.qtySum}本 ／ 単位総重量：${totals.weightPerM.toFixed(3)} kg/m`);
